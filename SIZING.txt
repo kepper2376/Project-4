@@ -1,0 +1,126 @@
+Project 4 - Size the AI Estate
+Grace & Mercy Lutheran Ministries
+
+AI usage line:
+TODO: State honestly how AI was or was not used. The sizing math, estate plan,
+retention windows, and keep/cast-away verdicts must be your own work.
+
+
+1. Model Sizing
+
+Chosen quantization:
+TODO: State quantization for the 13B model and why.
+TODO: State quantization for the 70B model and why.
+
+Formula:
+weights on disk = parameters * bytes per weight
+
+13B candidate:
+parameters = TODO
+bytes per weight = TODO
+weights on disk = TODO
+runtime additions considered = KV cache + framework overhead + concurrency
+estimated deployed VRAM = TODO
+smallest GPU class that can serve it = TODO
+does the school's 48 GB card suffice? TODO
+
+70B candidate:
+parameters = TODO
+bytes per weight = TODO
+weights on disk = TODO
+runtime additions considered = KV cache + framework overhead + concurrency
+estimated deployed VRAM = TODO
+smallest GPU class that can serve it = TODO
+does the school's 48 GB card suffice? TODO
+
+
+2. Vector Database Sizing
+
+Workload:
+chunks = 5,000,000
+dimensions = 1,536
+
+Chosen precision:
+TODO: float32, halfvec, or int8; explain the accuracy/storage tradeoff.
+
+Formula:
+raw vector storage = number of vectors * dimensions * bytes per dimension
+HNSW estimate = raw vector storage * 0.10
+estimated vector store = raw vector storage + HNSW estimate
+
+raw vector storage = TODO
+HNSW overhead = TODO
+estimated vector store = TODO
+
+pgvector proof:
+TODO: Paste the exact SQL size query result or summarize the screenshot/output.
+TODO: Compare measured size to the estimate above.
+
+
+3. Dataset Sizing
+
+RAG corpus assumptions:
+TODO: number of source documents
+TODO: average document size
+TODO: derived total corpus size
+TODO: restricted/nonrestricted split if applicable
+
+Fine-tuning dataset assumptions:
+TODO: number of Q&A records
+TODO: average record size
+TODO: derived total dataset size
+TODO: note whether fine-tuned outputs are reproducible or irreplaceable
+
+Logs and scratch assumptions:
+TODO: expected log volume per day/week/month
+TODO: scratch space needed during ingestion, embedding, indexing, and tuning
+
+
+4. Total Estate Size
+
+Total:
+TODO: Sum model weights, vector database, RAG corpus, fine-tuning data, logs,
+scratch, and any backup/archive copies you include.
+
+One-sentence buying statement:
+TODO: "This plan buys approximately ___ of storage, split across ___, because ___."
+
+
+5. Storage Audit Evidence
+
+Command run:
+TODO: ./storage_audit.sh
+
+Relevant output:
+TODO: Paste df/lsblk lines that justify at least one tiering choice.
+
+Interpretation:
+TODO: Explain which local storage device/tier is appropriate for one asset and why.
+
+
+6. Tiering Table
+
+Asset | Tier | IOPS/throughput justification | Keep/cast-away verdict
+--- | --- | --- | ---
+13B model weights | TODO | TODO | TODO
+70B model weights | TODO | TODO | TODO
+Served model runtime/KV cache | TODO | TODO | TODO
+Vector database embeddings | TODO | TODO | TODO
+HNSW index | TODO | TODO | TODO
+RAG source corpus | TODO | TODO | TODO
+Fine-tuning source dataset | TODO | TODO | TODO
+Fine-tuned weights/adapters | TODO | TODO | TODO
+Application/query logs | TODO | TODO | TODO
+Embedding/indexing scratch space | TODO | TODO | TODO
+Backups/exports | TODO | TODO | TODO
+
+
+7. Recommendation
+
+TODO: Write the committee-facing recommendation. Include:
+- which model option you recommend
+- what storage to buy
+- what must stay on-premises
+- what is irreplaceable
+- what is reproducible
+- what becomes liability if kept too long

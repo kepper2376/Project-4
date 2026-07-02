@@ -1,0 +1,112 @@
+# Project 4 governance policy template.
+# Fill in sensitivity, retention, disposition, and rationale yourself.
+# Use concrete retention windows; avoid vague phrases such as "as needed."
+
+policy_name: "Grace & Mercy Lutheran Ministries AI Estate Data Classification"
+version: "TODO"
+owner: "TODO"
+last_reviewed: "TODO"
+
+classification_labels:
+  public:
+    description: "TODO"
+  internal:
+    description: "TODO"
+  confidential:
+    description: "TODO"
+  restricted:
+    description: "TODO"
+
+assets:
+  - name: "13B model weights"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "70B model weights"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "served model runtime and KV cache"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "vector database embeddings"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "HNSW vector index"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "RAG source corpus"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "fine-tuning source dataset"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "fine-tuned weights or adapters"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "application and query logs"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "embedding and indexing scratch space"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+  - name: "backups and exports"
+    classification: "TODO"
+    storage_tier: "TODO"
+    retention: "TODO"
+    disposition: "TODO"
+    lineage: "TODO"
+    rationale: "TODO"
+
+review:
+  review_frequency: "TODO"
+  audit_evidence_location: "TODO"
+  deletion_verification_method: "TODO"
